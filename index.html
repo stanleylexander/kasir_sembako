@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#1f5138">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Kasir Sembako">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/icons/icon.svg">
+
+    <title>Kasir Sembako</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Kasir Sembako</h1>
+            <p>Aplikasi Perhitungan Belanja</p>
+        </div>
+
+        <div class="header-status">
+            <span class="status-dot"></span>
+            Offline Ready
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <!-- DAFTAR BARANG -->
+        <section class="products-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Daftar Barang</h2>
+                    <p>Pilih barang untuk dimasukkan ke keranjang</p>
+                </div>
+
+                <button id="toggleProductForm"
+                        class="secondary-button">
+                    + Tambah Barang
+                </button>
+            </div>
+
+            <input
+                type="text"
+                id="searchProduct"
+                placeholder="Cari nama barang..."
+                class="search-input"
+            >
+
+            <div id="productList" class="product-grid">
+                <p>Memuat barang...</p>
+            </div>
+
+            <!-- FORM BARANG -->
+            <div id="productFormContainer" class="form-container" hidden>
+
+                <h3 id="productFormTitle">Tambah Barang</h3>
+
+                <form id="productForm">
+
+                    <input type="hidden" id="productId">
+
+                    <label for="productName">Nama Barang</label>
+                    <input
+                        type="text"
+                        id="productName"
+                        placeholder="Contoh: Indomie Goreng"
+                        required
+                    >
+
+                    <label for="productPrice">Harga Barang (Rp)</label>
+                    <input
+                        type="number"
+                        id="productPrice"
+                        placeholder="Contoh: 3500"
+                        min="1"
+                        step="1"
+                    >
+
+                    <label for="productImage">Foto Barang <span class="optional-label">(opsional)</span></label>
+                    <input type="file" id="productImage" accept="image/*" capture="environment">
+                    <p class="image-help">Pilih foto dari iPad atau ambil langsung dengan kamera.</p>
+                    <div id="imagePreview" class="image-preview" hidden></div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="saveProductButton">
+                            Simpan Barang
+                        </button>
+
+                        <button type="button"
+                                id="cancelProductButton"
+                                class="cancel-button">
+                            Batal
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+        </section>
+
+
+        <!-- KERANJANG -->
+        <section class="cart-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Keranjang Belanja</h2>
+                    <p>Barang yang dipilih</p>
+                </div>
+
+                <button id="clearCartButton"
+                        class="text-button">
+                    Kosongkan
+                </button>
+            </div>
+
+            <div id="cartList" class="cart-list">
+                <p class="empty-message">
+                    Belum ada barang dipilih.
+                </p>
+            </div>
+
+            <div class="cart-summary">
+
+                <div class="summary-row">
+                    <span>Total Belanja</span>
+                    <strong id="totalPrice">Rp0</strong>
+                </div>
+
+                <label for="paymentAmount">Uang Pembayaran</label>
+
+                <input
+                    type="number"
+                    id="paymentAmount"
+                    placeholder="Masukkan uang pembayaran"
+                    min="0"
+                    step="1"
+                >
+
+                <div class="summary-row change-row">
+                    <span>Kembalian</span>
+                    <strong id="changeAmount">Rp0</strong>
+                </div>
+
+                <button id="checkoutButton" class="checkout-button" disabled>
+                    Selesai & Hitung Kembalian
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="js/database.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('./service-worker.js').catch(function(error) {
+                    console.error('Service worker gagal didaftarkan:', error);
+                });
+            });
+        }
+    </script>
+
+</body>
+</html>
