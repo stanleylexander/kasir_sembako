@@ -95,17 +95,13 @@ function renderProducts() {
                             + Tambah
                         </button>
 
-                        <button class="edit-button"
-                                data-action="edit"
-                                data-id="${product.id}">
-                            Edit
-                        </button>
-
-                        <button class="delete-button"
-                                data-action="delete"
-                                data-id="${product.id}">
-                            Hapus
-                        </button>
+                        <details class="product-menu">
+                            <summary aria-label="Aksi lainnya untuk ${escapeHTML(product.name)}" title="Aksi lainnya">•••</summary>
+                            <div class="product-menu-options">
+                                <button class="edit-button" data-action="edit" data-id="${product.id}">Edit</button>
+                                <button class="delete-button" data-action="delete" data-id="${product.id}">Hapus</button>
+                            </div>
+                        </details>
 
                     </div>
 
@@ -326,6 +322,9 @@ document.getElementById("productList")
         var button = event.target.closest("button[data-action]");
 
         if (!button) return;
+
+        var menu = button.closest(".product-menu");
+        if (menu) menu.open = false;
 
         var id = Number(button.getAttribute("data-id"));
         var action = button.getAttribute("data-action");
