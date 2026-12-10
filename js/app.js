@@ -110,6 +110,23 @@ function renderProducts() {
 
         }).join("");
 
+        container.querySelectorAll(".product-menu").forEach(function(menu) {
+            menu.addEventListener("toggle", function() {
+                var card = menu.closest(".product-card");
+
+                if (menu.open) {
+                    container.querySelectorAll(".product-menu[open]").forEach(function(otherMenu) {
+                        if (otherMenu === menu) return;
+                        otherMenu.open = false;
+                        otherMenu.closest(".product-card").classList.remove("menu-open");
+                    });
+                    card.classList.add("menu-open");
+                } else {
+                    card.classList.remove("menu-open");
+                }
+            });
+        });
+
     }).catch(function(error) {
         console.error("Gagal memuat barang:", error);
         document.getElementById("productList").innerHTML =
@@ -319,12 +336,30 @@ document.getElementById("imagePreview").addEventListener("click", function(event
 document.getElementById("productList")
     .addEventListener("click", function(event) {
 
+        var menuSummary = event.target.closest(".product-menu > summary");
+        if (menuSummary) {
+            var selectedMenu = menuSummary.parentElement;
+
+            if (!selectedMenu.open) {
+                document.querySelectorAll("#productList .product-menu[open]").forEach(function(openMenu) {
+                    if (openMenu === selectedMenu) return;
+                    openMenu.open = false;
+                    openMenu.closest(".product-card").classList.remove("menu-open");
+                });
+            }
+
+            return;
+        }
+
         var button = event.target.closest("button[data-action]");
 
         if (!button) return;
 
         var menu = button.closest(".product-menu");
-        if (menu) menu.open = false;
+        if (menu) {
+            menu.open = false;
+            menu.closest(".product-card").classList.remove("menu-open");
+        }
 
         var id = Number(button.getAttribute("data-id"));
         var action = button.getAttribute("data-action");
